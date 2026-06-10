@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>最爱的爸爸 — 父亲节快乐</title>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FFF8F0;
+  --rose: #E8A4A4;
+  --rose-deep: #C97B7B;
+  --gold: #D4A574;
+  --gold-light: #F0D9B5;
+  --brown: #5D4037;
+  --brown-light: #8B6F5E;
+  --night: #1a1a2e;
+  --night-star: #ffeaa7;
+  --sage: #B8C5A6;
+  --blush: #F9E4E4;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'ZCOOL XiaoWei', 'Ma Shan Zheng', 'Noto Serif SC', serif;
+  background: var(--cream);
+  color: var(--brown);
+  overflow-x: hidden;
+  cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><text y="18" font-size="18">🌹</text></svg>'), auto;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 4px; }
+
+/* Music Toggle */
+.music-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  background: rgba(232,164,164,0.9);
+  border: none;
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  cursor: pointer;
+  font-size: 24px;
+  box-shadow: 0 4px 20px rgba(200,120,120,0.4);
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.music-toggle:hover { transform: scale(1.1); }
+.music-toggle.playing { animation: pulse 1.5s infinite; }
+@keyframes pulse {
+  0%,100% { box-shadow: 0 4px 20px rgba(232,164,164,0.4); }
+  50% { box-shadow: 0 4px 40px rgba(232,164,164,0.8); }
+}
+
+/* Star background canvas */
+#stars-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.hero-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #ffeaa7, transparent),
+    radial-gradient(2px 2px at 40px 70px, #ffeaa7, transparent),
+    radial-gradient(1px 1px at 90px 40px, #ffeaa7, transparent),
+    radial-gradient(2px 2px at 130px 80px, #ffeaa7, transparent),
+    radial-gradient(1px 1px at 160px 120px, #ffeaa7, transparent),
+    radial-gradient(2px 2px at 200px 50px, #ffeaa7, transparent),
+    radial-gradient(1px 1px at 250px 90px, #ffeaa7, transparent),
+    radial-gradient(2px 2px at 300px 30px, #ffeaa7, transparent),
+    radial-gradient(1px 1px at 350px 110px, #ffeaa7, transparent),
+    radial-gradient(2px 2px at 400px 60px, #ffeaa7, transparent);
+  background-size: 450px 150px;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+.hero-planet {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.15;
+}
+
+.hero-planet.p1 { width: 200px; height: 200px; background: radial-gradient(circle, #e8a4a4, transparent); top: 10%; left: 5%; animation: float 8s ease-in-out infinite; }
+.hero-planet.p2 { width: 120px; height: 120px; background: radial-gradient(circle, #d4a574, transparent); top: 20%; right: 10%; animation: float 6s ease-in-out infinite reverse; }
+.hero-planet.p3 { width: 80px; height: 80px; background: radial-gradient(circle, #b8c5a6, transparent); bottom: 30%; left: 15%; animation: float 10s ease-in-out infinite; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.hero-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: clamp(48px, 10vw, 96px);
+  color: #ffeaa7;
+  text-shadow: 0 0 60px rgba(255,234,167,0.5), 0 4px 8px rgba(0,0,0,0.3);
+  margin-bottom: 20px;
+  animation: fadeInUp 1.5s ease-out;
+}
+
+.hero-subtitle {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(16px, 3vw, 24px);
+  color: rgba(255,255,255,0.8);
+  letter-spacing: 4px;
+  animation: fadeInUp 1.5s ease-out 0.5s both;
+}
+
+.hero-rose {
+  position: absolute;
+  bottom: -30px;
+  right: 10%;
+  font-size: 120px;
+  opacity: 0.2;
+  animation: float 5s ease-in-out infinite;
+}
+
+.hero-little-prince {
+  position: absolute;
+  bottom: -20px;
+  left: 5%;
+  font-size: 80px;
+  opacity: 0.3;
+  animation: float 7s ease-in-out infinite reverse;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  animation: bounce 2s infinite;
+}
+
+.scroll-indicator span {
+  display: block;
+  width: 30px;
+  height: 50px;
+  border: 2px solid rgba(255,234,167,0.5);
+  border-radius: 20px;
+  position: relative;
+}
+
+.scroll-indicator span::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 8px;
+  background: #ffeaa7;
+  border-radius: 2px;
+  animation: scroll-dot 2s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-10px); }
+}
+
+@keyframes scroll-dot {
+  0% { opacity: 1; top: 8px; }
+  100% { opacity: 0; top: 28px; }
+}
+
+/* Section base */
+.section {
+  position: relative;
+  z-index: 1;
+  padding: 80px 20px;
+}
+
+.section-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: clamp(36px, 6vw, 56px);
+  color: var(--rose-deep);
+  text-align: center;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--rose), transparent);
+  margin: 15px auto 0;
+}
+
+.section-subtitle {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(14px, 2.5vw, 18px);
+  color: var(--brown-light);
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 50px;
+  line-height: 1.8;
+}
+
+/* Story Section */
+.story-section {
+  background: linear-gradient(180deg, var(--cream) 0%, var(--blush) 50%, var(--cream) 100%);
+}
+
+.story-container {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.story-prince {
+  text-align: center;
+  animation: fadeInLeft 1s ease-out;
+}
+
+.story-prince-emoji {
+  font-size: 120px;
+  display: block;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 10px 30px rgba(200,120,120,0.3));
+  animation: float 5s ease-in-out infinite;
+}
+
+.story-prince-text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 16px;
+  color: var(--brown);
+  line-height: 2;
+  padding: 30px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 20px;
+  border: 2px solid var(--gold-light);
+  position: relative;
+}
+
+.story-prince-text::before {
+  content: '"';
+  font-size: 60px;
+  color: var(--gold-light);
+  position: absolute;
+  top: 10px;
+  left: 15px;
+  font-family: 'Noto Serif SC', serif;
+}
+
+.story-rose-container {
+  text-align: center;
+  animation: fadeInRight 1s ease-out;
+}
+
+.story-rose-emoji {
+  font-size: 120px;
+  display: block;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 10px 30px rgba(232,164,164,0.4));
+  animation: float 6s ease-in-out infinite reverse;
+}
+
+.story-rose-text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 16px;
+  color: var(--brown);
+  line-height: 2;
+  padding: 30px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 20px;
+  border: 2px solid var(--rose);
+  position: relative;
+}
+
+.story-rose-text::before {
+  content: '🌹';
+  font-size: 30px;
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Photo Gallery Section - Auto Slider */
+.timeline-section {
+  background: linear-gradient(180deg, var(--cream), #FFF5F5);
+  overflow: hidden;
+}
+
+.photo-gallery-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  padding: 20px 0;
+  overflow: hidden;
+}
+
+.photo-slider {
+  display: flex;
+  gap: 20px;
+  animation: slideShow 40s linear infinite;
+  width: max-content;
+}
+
+.photo-slider:hover {
+  animation-play-state: paused;
+}
+
+@keyframes slideShow {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.photo-item {
+  flex-shrink: 0;
+  width: 280px;
+  height: 280px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(200,120,120,0.2);
+  position: relative;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  background: white;
+}
+
+.photo-item:hover {
+  transform: scale(1.05) rotate(2deg);
+  box-shadow: 0 15px 40px rgba(200,120,120,0.35);
+}
+
+.photo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px 15px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.85));
+  color: white;
+}
+
+.photo-date {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 14px;
+  color: #ffeaa7;
+}
+
+.photo-desc {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 11px;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.4;
+}
+
+/* Messages Section - Cute Cartoon Style */
+.messages-section {
+  background: linear-gradient(180deg, #FFF0F5, #FFE4EC, #FFF0F5);
+  position: relative;
+  overflow: hidden;
+}
+
+.messages-section::before {
+  content: '✨💕✨💕✨💕✨';
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  font-size: 20px;
+  letter-spacing: 30px;
+  opacity: 0.3;
+  animation: sparkle 3s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%,100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+.messages-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.message-card {
+  background: linear-gradient(145deg, #FFF9FB, #FFE4EF);
+  border-radius: 30px;
+  padding: 30px 25px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(255,182,193,0.3);
+  border: 3px solid #FFD6E0;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: visible;
+}
+
+.message-card::before {
+  content: '';
+  position: absolute;
+  top: -8px; left: -8px; right: -8px; bottom: -8px;
+  background: linear-gradient(45deg, #FFB6C1, #FFD700, #FFB6C1);
+  border-radius: 35px;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.message-card:hover::before {
+  opacity: 0.5;
+}
+
+.message-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 20px 50px rgba(255,182,193,0.4);
+}
+
+.message-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50px;
+  position: relative;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.message-avatar.evan {
+  background: linear-gradient(135deg, #B4D4FF, #89CFF0);
+  box-shadow: 0 5px 20px rgba(137,207,240,0.4);
+}
+
+.message-avatar.nora {
+  background: linear-gradient(135deg, #FFB7C5, #FF9AA2);
+  box-shadow: 0 5px 20px rgba(255,154,162,0.4);
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.message-name {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 20px;
+  color: var(--rose-deep);
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, #FF9AA2, #FFB7C5, #FF9AA2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.message-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 22px;
+  color: var(--brown);
+  margin-bottom: 12px;
+  position: relative;
+  display: inline-block;
+}
+
+.message-title::before, .message-title::after {
+  content: '💫';
+  position: absolute;
+  top: 0;
+  font-size: 14px;
+}
+
+.message-title::before { left: -25px; }
+.message-title::after { right: -25px; }
+
+.message-text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 15px;
+  color: var(--brown);
+  line-height: 2;
+}
+
+/* Future Section */
+.future-section {
+  background: linear-gradient(180deg, var(--cream), #E8F5E9, var(--cream));
+}
+
+.future-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.future-wishes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+.future-wish {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  border: 2px solid var(--sage);
+  transition: all 0.3s;
+}
+
+.future-wish:hover {
+  border-color: var(--gold);
+  transform: translateY(-5px);
+}
+
+.future-wish-icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.future-wish-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 22px;
+  color: var(--brown);
+  margin-bottom: 10px;
+}
+
+.future-wish-desc {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 14px;
+  color: var(--brown-light);
+  line-height: 1.8;
+}
+
+/* Fairy Tale */
+.fairy-tale {
+  background: white;
+  border-radius: 30px;
+  padding: 50px 40px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+  border: 3px solid var(--gold-light);
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.fairy-tale::before {
+  content: '✨';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 40px;
+  background: white;
+  padding: 0 20px;
+}
+
+.fairy-tale-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 32px;
+  color: var(--rose-deep);
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.fairy-tale-text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 16px;
+  color: var(--brown);
+  line-height: 2.2;
+  text-align: justify;
+}
+
+.fairy-tale-text p {
+  margin-bottom: 20px;
+}
+
+.fairy-tale-ending {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 24px;
+  color: var(--gold);
+}
+
+/* Blessings Section */
+.blessings-section {
+  background: linear-gradient(180deg, var(--cream) 0%, #FFF5F8 50%, #FFE4EC 100%);
+  text-align: center;
+}
+
+.blessings-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.blessing-card {
+  background: white;
+  border-radius: 30px;
+  padding: 50px 40px;
+  margin-bottom: 50px;
+  box-shadow: 0 15px 50px rgba(255,154,162,0.2);
+  border: 3px solid #FFD6E0;
+}
+
+.blessing-hero .blessing-avatars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.blessing-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 45px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.blessing-avatar.evan {
+  background: linear-gradient(135deg, #B4D4FF, #89CFF0);
+}
+
+.blessing-avatar.nora {
+  background: linear-gradient(135deg, #FFB7C5, #FF9AA2);
+  animation-delay: 0.3s;
+}
+
+.blessing-heart {
+  font-size: 40px;
+  animation: heartbeat 1s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.blessing-main-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 36px;
+  color: var(--rose-deep);
+  margin-bottom: 20px;
+}
+
+.blessing-main-text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 18px;
+  color: var(--brown);
+  line-height: 2.2;
+}
+
+.blessings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+.blessing-item {
+  background: white;
+  border-radius: 25px;
+  padding: 30px 25px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(255,154,162,0.15);
+  border: 2px solid #FFE4EC;
+  transition: all 0.3s ease;
+}
+
+.blessing-item:hover {
+  transform: translateY(-5px);
+  border-color: var(--rose);
+  box-shadow: 0 15px 40px rgba(255,154,162,0.3);
+}
+
+.blessing-icon {
+  font-size: 50px;
+  margin-bottom: 15px;
+}
+
+.blessing-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 22px;
+  color: var(--rose-deep);
+  margin-bottom: 10px;
+}
+
+.blessing-text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 14px;
+  color: var(--brown-light);
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+.blessing-from {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 14px;
+  color: var(--gold);
+}
+
+.blessing-wishes {
+  background: linear-gradient(135deg, #FFF9FB, #FFE4EF);
+  border-radius: 25px;
+  padding: 40px 30px;
+  margin-bottom: 50px;
+  border: 2px solid #FFD6E0;
+}
+
+.blessing-wishes-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 28px;
+  color: var(--rose-deep);
+  margin-bottom: 25px;
+}
+
+.wishes-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.wish-item {
+  background: white;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 15px;
+  color: var(--brown);
+  box-shadow: 0 4px 15px rgba(255,154,162,0.2);
+  transition: all 0.3s;
+}
+
+.wish-item:hover {
+  background: var(--rose);
+  color: white;
+  transform: scale(1.05);
+}
+
+.blessing-final {
+  background: linear-gradient(145deg, #1a1a2e, #16213e);
+  border-radius: 30px;
+  padding: 50px 40px;
+  color: white;
+}
+
+.final-hearts {
+  font-size: 40px;
+  margin-bottom: 25px;
+  letter-spacing: 10px;
+}
+
+.final-text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 18px;
+  line-height: 2;
+  margin-bottom: 20px;
+}
+
+.final-text strong {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 24px;
+  color: #ffeaa7;
+}
+
+.final-date {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 18px;
+  color: rgba(255,234,167,0.7);
+}
+
+/* Wife's Section */
+.wife-section {
+  background: linear-gradient(180deg, #FFF5F8 0%, #FFF0F5 50%, #FFE4EC 100%);
+  text-align: center;
+}
+
+.wife-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.wife-letter {
+  background: white;
+  border-radius: 30px;
+  padding: 50px 45px;
+  box-shadow: 0 15px 50px rgba(255,154,162,0.2);
+  border: 3px solid #FFD6E0;
+  margin-bottom: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.wife-letter::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #FF9AA2, #FFB7C5, #FFD6E0, #FFB7C5, #FF9AA2);
+}
+
+.letter-header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding-bottom: 25px;
+  border-bottom: 2px dashed #FFE4EC;
+}
+
+.letter-icon {
+  font-size: 60px;
+  display: block;
+  margin-bottom: 15px;
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.letter-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 32px;
+  color: var(--rose-deep);
+  margin-bottom: 10px;
+}
+
+.letter-date {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 14px;
+  color: var(--brown-light);
+}
+
+.letter-body {
+  text-align: left;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 16px;
+  color: var(--brown);
+  line-height: 2.2;
+}
+
+.letter-body p {
+  margin-bottom: 20px;
+  text-indent: 2em;
+}
+
+.letter-body p:first-of-type {
+  text-indent: 0;
+}
+
+.letter-salutation {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 20px;
+  color: var(--rose-deep);
+  text-indent: 0 !important;
+  margin-bottom: 25px !important;
+}
+
+.letter-ending {
+  text-align: right;
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 22px;
+  color: var(--rose-deep);
+  margin-top: 30px !important;
+  text-indent: 0 !important;
+}
+
+.wife-blessings {
+  background: linear-gradient(135deg, #FFF9FB, #FFE4EF);
+  border-radius: 25px;
+  padding: 40px 35px;
+  margin-bottom: 40px;
+  border: 2px solid #FFD6E0;
+}
+
+.wife-blessings-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 28px;
+  color: var(--rose-deep);
+  margin-bottom: 30px;
+}
+
+.wife-blessings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.wife-blessing-item {
+  background: white;
+  padding: 25px 20px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(255,154,162,0.15);
+  transition: all 0.3s ease;
+}
+
+.wife-blessing-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(255,154,162,0.3);
+}
+
+.wife-blessing-icon {
+  font-size: 40px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.wife-blessing-item p {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 14px;
+  color: var(--brown);
+  line-height: 1.6;
+  margin: 0;
+  text-indent: 0 !important;
+}
+
+.wife-final-wish {
+  background: linear-gradient(145deg, #2d2d4a, #1a1a2e);
+  border-radius: 30px;
+  padding: 50px 40px;
+  color: white;
+}
+
+.wish-hearts {
+  font-size: 35px;
+  margin-bottom: 25px;
+  letter-spacing: 8px;
+}
+
+.wife-final-text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 18px;
+  line-height: 2.2;
+  margin-bottom: 20px;
+}
+
+.wife-final-text strong {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 28px;
+  color: #ffeaa7;
+  display: block;
+  margin-top: 15px;
+}
+
+.wife-signature {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 20px;
+  color: rgba(255,234,167,0.8);
+}
+
+/* Wish Cards Section */
+.wish-section {
+  background: linear-gradient(180deg, #FFE4EC 0%, #FFF5F8 50%, var(--cream) 100%);
+  text-align: center;
+}
+
+.wish-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.wish-intro {
+  background: white;
+  border-radius: 25px;
+  padding: 30px 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 35px rgba(255,154,162,0.15);
+  border: 2px solid #FFD6E0;
+}
+
+.wish-intro p {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 18px;
+  color: var(--brown);
+  line-height: 2;
+  margin: 0;
+}
+
+.wish-cards {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.wish-card {
+  width: 260px;
+  height: 340px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.wish-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+}
+
+.wish-card.flipped .wish-card-inner {
+  transform: rotateY(180deg);
+}
+
+.wish-card-front, .wish-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  box-shadow: 0 15px 45px rgba(255,154,162,0.25);
+}
+
+.wish-card-front {
+  background: linear-gradient(145deg, #FFF9FB, #FFE4EF);
+  border: 3px solid #FFD6E0;
+}
+
+.wish-card-front::before {
+  content: '';
+  position: absolute;
+  top: 10px; left: 10px; right: 10px; bottom: 10px;
+  border: 2px dashed #FFB7C5;
+  border-radius: 18px;
+  opacity: 0.5;
+}
+
+.card-decoration {
+  font-size: 70px;
+  margin-bottom: 20px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.wish-card-front .card-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 28px;
+  color: var(--rose-deep);
+  margin-bottom: 15px;
+}
+
+.card-hint {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 14px;
+  color: var(--brown-light);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.card-shine {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.8) 50%, transparent 70%);
+  animation: shine 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) rotate(45deg); }
+}
+
+.wish-card-back {
+  transform: rotateY(180deg);
+  color: white;
+  text-align: center;
+}
+
+.card-1 {
+  background: linear-gradient(145deg, #B4D4FF, #89CFF0);
+}
+
+.card-2 {
+  background: linear-gradient(145deg, #FFB7C5, #FF9AA2);
+}
+
+.card-3 {
+  background: linear-gradient(145deg, #B8E6B8, #98D4A4);
+}
+
+.card-icon {
+  font-size: 70px;
+  margin-bottom: 15px;
+}
+
+.card-wisher {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 22px;
+  margin-bottom: 15px;
+  color: white;
+}
+
+.card-content {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 26px;
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+.card-desc {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 14px;
+  color: rgba(255,255,255,0.95);
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.card-hearts {
+  font-size: 24px;
+  letter-spacing: 5px;
+}
+
+.wish-result {
+  background: white;
+  border-radius: 25px;
+  padding: 35px 40px;
+  box-shadow: 0 10px 35px rgba(255,154,162,0.2);
+  border: 3px solid #FFD6E0;
+}
+
+.result-hint {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 18px;
+  color: var(--brown-light);
+}
+
+.result-content {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 18px;
+  color: var(--brown);
+  line-height: 1.8;
+}
+
+.result-content p {
+  margin: 10px 0;
+}
+
+/* Footer */
+.footer {
+  background: var(--night);
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  padding: 60px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 28px;
+  color: #ffeaa7;
+  margin-bottom: 15px;
+}
+
+.footer-text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 14px;
+  line-height: 2;
+  max-width: 500px;
+  margin: 0 auto 30px;
+}
+
+.footer-hearts {
+  font-size: 32px;
+  letter-spacing: 10px;
+}
+
+/* Decorative elements */
+.deco-star {
+  position: absolute;
+  font-size: 24px;
+  opacity: 0.3;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+.deco-rose {
+  position: absolute;
+  font-size: 40px;
+  opacity: 0.2;
+}
+
+.deco-fox {
+  position: absolute;
+  font-size: 50px;
+  opacity: 0.15;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .story-container { grid-template-columns: 1fr; }
+  .timeline::before { left: 20px; }
+  .timeline-item { flex-direction: column !important; align-items: flex-start; padding-left: 50px; }
+  .timeline-content { width: 100% !important; margin: 0 !important; }
+  .timeline-dot { left: 20px; }
+  .hero-little-prince, .hero-rose { display: none; }
+  .messages-grid { grid-template-columns: 1fr; }
+  .fairy-tale { padding: 30px 20px; }
+}
+
+/* Entrance animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating decorations */
+.floating-hearts {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  opacity: 0.15;
+  animation: heartFloat linear infinite;
+}
+
+@keyframes heartFloat {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.15; }
+  90% { opacity: 0.15; }
+  100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating Hearts Background -->
+<div class="floating-hearts" id="floatingHearts"></div>
+
+<!-- Music Toggle -->
+<button class="music-toggle" id="musicToggle" title="播放/暂停背景音乐">🎵</button>
+
+<!-- Audio -->
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+  <div class="hero-stars"></div>
+  <div class="hero-planet p1"></div>
+  <div class="hero-planet p2"></div>
+  <div class="hero-planet p3"></div>
+
+  <div class="hero-content">
+    <h1 class="hero-title">最爱的爸爸</h1>
+    <p class="hero-subtitle">—— 致世界上最伟大的父亲 ——</p>
+  </div>
+
+  <span class="hero-rose">🌹</span>
+  <span class="hero-little-prince">🌟</span>
+
+  <div class="scroll-indicator"><span></span></div>
+</section>
+
+<!-- Story Section: Evan & Nora -->
+<section class="section story-section" id="story">
+  <h2 class="section-title reveal">💝 Evan & Nora 的心里话 💝</h2>
+  <p class="section-subtitle reveal">我们是爸爸的两个小宝贝，想对最爱的爸爸说一些悄悄话……</p>
+
+  <div class="story-container">
+    <div class="story-prince reveal">
+      <span class="story-prince-emoji">👦✨</span>
+      <div class="story-prince-text">
+        <p style="font-family:'Ma Shan Zheng', cursive; font-size:20px; color:var(--rose-deep); margin-bottom:15px;">我是 Evan 🤴</p>
+        <p>「爸爸，我是 Evan，你的大儿子！</p>
+        <p>我可能有时候很调皮，让你很头疼，但你要知道我很爱你哦！</p>
+        <p>谢谢你每天努力工作，让我和 Nora 有好吃的、有好玩的、有温暖的家。</p>
+        <p>爸爸，你是我的超级英雄！</p>
+        <p>我长大后，也要像你一样，成为一个了不起的爸爸！」</p>
+      </div>
+    </div>
+
+    <div class="story-rose-container reveal">
+      <span class="story-rose-emoji">👧🌸</span>
+      <div class="story-rose-text">
+        <p style="font-family:'Ma Shan Zheng', cursive; font-size:20px; color:var(--rose-deep); margin-bottom:15px;">我是 Nora 🌹</p>
+        <p>「爸爸，我是 Nora，你的小公主！</p>
+        <p>你知道吗？你是世界上最好的爸爸！</p>
+        <p>我最喜欢骑在你肩膀上，因为那样我可以看得更高更远！</p>
+        <p>爸爸的手大大的、暖暖的，拉着它我就什么都不怕。</p>
+        <p>我好爱你哦，爸爸！你是我的全世界！」</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:40px;" class="reveal">
+    <span style="font-size:60px; opacity:0.3;">👨‍👧‍👦 💖 👨‍👧‍👦 💖 👨‍👧‍👦</span>
+  </div>
+</section>
+
+<!-- Photo Gallery Section: Auto Slider -->
+<section class="section timeline-section" id="timeline">
+  <h2 class="section-title reveal">✨ Evan & Nora 的成长相册 ✨</h2>
+  <p class="section-subtitle reveal">46张珍贵照片全部在这里！把鼠标放上去可以暂停哦～</p>
+
+  <div class="photo-gallery-container">
+    <div class="photo-slider">
+      <!-- 46 Photos from C:\little -->
+      <div class="photo-item">
+        <img src="file:///C:/little/2023-07-04%20192814.heic" alt="heic1" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🌸 2023年7月</span><span class="photo-desc">Evan：这是我刚出生的样子吗？超可爱！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/2023-07-04%20193423.heic" alt="heic2" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🌸 2023年7月</span><span class="photo-desc">Nora：那时候 Evan 好小只哦～</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/2023-07-08%20173524.heic" alt="heic3" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🌱 2023年7月</span><span class="photo-desc">Evan：爸爸你看我！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/2023-07-08%20180622(1).heic" alt="heic4" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🌱 2023年7月</span><span class="photo-desc">Nora：我们在探索这个世界呢！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/2023-07-14%20183929.heic" alt="heic5" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🌱 2023年7月</span><span class="photo-desc">Evan：爸爸抱着我好温暖～</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/2024-01-15%20181128.livp" alt="livp1" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🎄 2024年1月</span><span class="photo-desc">Nora：新年到啦！好开心！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/2024-02-26%20135452.livp" alt="livp2" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🌸 2024年2月</span><span class="photo-desc">Evan：我们在慢慢长大哦！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/2024-03-10%20195830.livp" alt="livp3" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🌷 2024年3月</span><span class="photo-desc">Nora：春天来了，花儿开了！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/ABCD1825.JPG" alt="abcd1825" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🎄 2024年1月</span><span class="photo-desc">Evan：新年穿新衣！帅不帅！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/ABCD1902.JPG" alt="abcd1902" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🌸 2023年7月</span><span class="photo-desc">Nora：这是 Evan 刚出生的样子呢！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/ABCD1904.JPG" alt="abcd1904" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🌱 2023年7月</span><span class="photo-desc">Evan：那时候我好小好小～</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20251219_111611.jpg" alt="img1" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🌈 2025年12月</span><span class="photo-desc">和爸爸在一起的快乐时光！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20251219_165458.jpg" alt="img2" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🌈 2025年12月</span><span class="photo-desc">Nora：爸爸我爱你哦！💕</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20251219_165515.jpg" alt="img3" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🌈 2025年12月</span><span class="photo-desc">Evan：哈哈好好玩呀！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20251219_170214.jpg" alt="img4" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🌈 2025年12月</span><span class="photo-desc">我们一家人的幸福时刻～</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20251220_085207.jpg" alt="img5" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">☀️ 2025年12月</span><span class="photo-desc">新的一天，新的快乐！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20251220_152152.jpg" alt="img6" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">☀️ 2025年12月</span><span class="photo-desc">Evan：爸爸你看我！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20251220_160738.jpg" alt="img7" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">☀️ 2025年12月</span><span class="photo-desc">Nora：茄子～咔嚓！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20251220_174212.jpg" alt="img8" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🌅 2025年12月</span><span class="photo-desc">和爸爸一起看夕阳～</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20251220_190206.jpg" alt="img9" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🌙 2025年12月</span><span class="photo-desc">Evan：爸爸是那颗最亮的星！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20260105_135828.jpg" alt="img10" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">⭐ 2026年1月</span><span class="photo-desc">新年快乐！🎉</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20260105_143529_1.jpg" alt="img11" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🎉 2026年1月</span><span class="photo-desc">Nora：祝大家新年快乐！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20260105_151357_2.jpg" alt="img12" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">💕 2026年1月</span><span class="photo-desc">我们一家人！💖</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20260115_192706.jpg" alt="img13" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">❄️ 2026年1月</span><span class="photo-desc">Evan：好冷但好开心！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20260115_192727.jpg" alt="img14" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">❄️ 2026年1月</span><span class="photo-desc">Nora：嘿嘿～</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20260115_192953.jpg" alt="img15" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">❄️ 2026年1月</span><span class="photo-desc">好可爱呀！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20260115_193025.jpg" alt="img16" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">👼 2026年1月</span><span class="photo-desc">爸爸最珍贵的宝贝！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20260117_190025.jpg" alt="img17" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">💖 2026年1月</span><span class="photo-desc">Nora：爸爸我爱你！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20260117_190105.jpg" alt="img18" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">💖 2026年1月</span><span class="photo-desc">Evan：这是我最开心的日子！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20260117_190231.jpg" alt="img19" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">💖 2026年1月</span><span class="photo-desc">心都要化了～</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20260117_190425_1.jpg" alt="img20" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">💖 2026年1月</span><span class="photo-desc">Nora：爱你哦爸爸！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20260125_191144_1.jpg" alt="img21" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">👑 2026年1月</span><span class="photo-desc">Nora是小公主！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20260125_191326.jpg" alt="img22" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">😊 2026年1月</span><span class="photo-desc">Evan：耶！✌️</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20260130_164209.jpg" alt="img23" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">📸 2026年1月</span><span class="photo-desc">又长大了一点！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20260130_164303.jpg" alt="img24" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">📸 2026年1月</span><span class="photo-desc">定格美好的瞬间～</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20260217_141343.jpg" alt="img25" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">💝 2026年2月</span><span class="photo-desc">Nora爱爸爸！💕</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20260301_191524.jpg" alt="img26" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🌸 2026年3月</span><span class="photo-desc">春暖花开的季节～</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20260314_091412.jpg" alt="img27" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🌹 2026年3月</span><span class="photo-desc">爱要大声说出口！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20260331_172117.jpg" alt="img28" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🌷 2026年3月</span><span class="photo-desc">Evan：春天来啦！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20260419_174824.jpg" alt="img29" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🌱 2026年4月</span><span class="photo-desc">每一天都在成长！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20260602_201203.jpg" alt="img30" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">💝 2026年6月</span><span class="photo-desc">父亲节来啦！🎊</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20260607_200704.jpg" alt="img31" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🌟 2026年6月</span><span class="photo-desc">Evan：爸爸节日快乐！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/IMG_20260608_194823.jpg" alt="img32" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🎊 2026年6月</span><span class="photo-desc">Nora：我们爱你爸爸！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/LSC03711.jpg" alt="lsc1" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">✨ 特别的日子</span><span class="photo-desc">永远珍藏的记忆～</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/MTXX_IMG_20260130_16463175.jpg" alt="mtxx1" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🎊 2026年1月</span><span class="photo-desc">我们一家人！💖</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/MTXX_IMG_20260131_13191914.jpg" alt="mtxx2" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🎉 2026年1月</span><span class="photo-desc">新年庆典！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/MTXX_IMG_20260131_13193216.jpg" alt="mtxx3" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🎉 2026年1月</span><span class="photo-desc">幸福的笑容～</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/MTXX_IMG_20260131_13200117.jpg" alt="mtxx4" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">💕 2026年1月</span><span class="photo-desc">珍藏每一刻！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/MTXX_IMG_20260131_13215526.jpg" alt="mtxx5" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">💕 2026年1月</span><span class="photo-desc">永远爱你！</span></div>
+      </div>
+      <div class="photo-item">
+        <img src="file:///C:/little/MTXX_IMG_20260515_21250628.jpg" alt="mtxx6" onerror="this.parentElement.style.display='none'">
+        <div class="photo-overlay"><span class="photo-date">🌸 2026年5月</span><span class="photo-desc">温暖的月份～</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Messages Section: Cute Cartoon Evan & Nora -->
+<section class="section messages-section" id="messages">
+  <h2 class="section-title reveal">💌 Evan & Nora 对爸爸的告白 💌</h2>
+  <p class="section-subtitle reveal">我们是两个小可爱，有好多好多话想对爸爸说～</p>
+
+  <div class="messages-grid">
+    <div class="message-card reveal">
+      <div class="message-avatar evan">👦</div>
+      <div class="message-name">Evan 🤴</div>
+      <h3 class="message-title">爸爸是超级英雄！</h3>
+      <p class="message-text">爸爸超级厉害！是世界上最强壮的超级英雄！我和 Nora 有你在什么都不怕！💪✨</p>
+    </div>
+
+    <div class="message-card reveal">
+      <div class="message-avatar nora">👧</div>
+      <div class="message-name">Nora 🌸</div>
+      <h3 class="message-title">爸爸的手最温暖！</h3>
+      <p class="message-text">爸爸的大手好暖暖呀～牵着它 Nora 就什么都不怕了！爸爸是全世界最好的爸爸！🥰</p>
+    </div>
+
+    <div class="message-card reveal">
+      <div class="message-avatar evan">👦</div>
+      <div class="message-name">Evan 🤴</div>
+      <h3 class="message-title">我会快快长大！</h3>
+      <p class="message-text">等我长大了，换我来保护爸爸和妈妈！我要变得比爸爸还强壮！💪🦸‍♂️</p>
+    </div>
+
+    <div class="message-card reveal">
+      <div class="message-avatar nora">👧</div>
+      <div class="message-name">Nora 🌸</div>
+      <h3 class="message-title">爸爸是我的北极星！</h3>
+      <p class="message-text">晚上 Nora 会看星星，爸爸就是那颗最亮的星！无论 Nora 在哪里，都能找到爸爸！⭐🌟</p>
+    </div>
+
+    <div class="message-card reveal">
+      <div class="message-avatar evan">👦</div>
+      <div class="message-name">Evan 🤴</div>
+      <h3 class="message-title">有爸爸的地方就是家！</h3>
+      <p class="message-text">世界上最温暖的地方是爸爸的怀抱！有爸爸在的地方就是最幸福的家！🏠💕</p>
+    </div>
+
+    <div class="message-card reveal">
+      <div class="message-avatar nora">👧</div>
+      <div class="message-name">Nora 🌸</div>
+      <h3 class="message-title">爸爸不要哭哭哦！</h3>
+      <p class="message-text">爸爸不要难过嘛～Nora 会永远爱你！下辈子还要选你当爸爸！😭💖</p>
+    </div>
+
+    <div class="message-card reveal">
+      <div class="message-avatar evan">👦</div>
+      <div class="message-name">Evan 🤴</div>
+      <h3 class="message-title">谢谢爸爸陪我长大！</h3>
+      <p class="message-text">谢谢爸爸陪我玩玩具、教我骑车车、给我讲故事！你是我见过最棒的爸爸！🎉💝</p>
+    </div>
+
+    <div class="message-card reveal">
+      <div class="message-avatar nora">👧</div>
+      <div class="message-name">Nora 🌸</div>
+      <h3 class="message-title">我最爱爸爸了！</h3>
+      <p class="message-text">爸爸你知道吗？Nora 最最最爱你了！你是世界上最好最好最好的爸爸！谁也比不上你！💖💖💖</p>
+    </div>
+  </div>
+</section>
+
+<!-- Future Section: Evan & Nora's Dreams -->
+<section class="section future-section" id="future">
+  <h2 class="section-title reveal">🌈 Evan & Nora 的未来愿望 🌈</h2>
+  <p class="section-subtitle reveal">爸爸，我们有很多梦想，想和你一起实现……</p>
+
+  <div class="future-container">
+    <div class="future-wishes">
+      <div class="future-wish reveal">
+        <span class="future-wish-icon">🏕️</span>
+        <h3 class="future-wish-title">和爸爸一起露营 ⛺</h3>
+        <p class="future-wish-desc">Evan：我想和爸爸一起搭帐篷，躺在草地上看星星！Nora：我也想去！我们一家人一起数星星！</p>
+      </div>
+
+      <div class="future-wish reveal">
+        <span class="future-wish-icon">🎓</span>
+        <h3 class="future-wish-title">爸爸送我上学 🎒</h3>
+        <p class="future-wish-desc">Evan：等我上学了，爸爸可以牵着我的手送我去学校吗？我要让所有小朋友知道，这是我爸爸！</p>
+      </div>
+
+      <div class="future-wish reveal">
+        <span class="future-wish-icon">🌍</span>
+        <h3 class="future-wish-title">带爸爸环游世界 🌍</h3>
+        <p class="future-wish-desc">Nora：等我长大了，我要带爸爸去看埃菲尔铁塔！Evan：我也要！我要带爸爸去很多很多地方！</p>
+      </div>
+
+      <div class="future-wish reveal">
+        <span class="future-wish-icon">⚽</span>
+        <h3 class="future-wish-title">和爸爸一起踢球 ⚽</h3>
+        <p class="future-wish-desc">Evan：爸爸，我们以后一起踢足球吧！我要练得和你一样厉害，然后我们可以一起代表我们家比赛！</p>
+      </div>
+
+      <div class="future-wish reveal">
+        <span class="future-wish-icon">👨‍👧‍👦</span>
+        <h3 class="future-wish-title">永远不分开 💕</h3>
+        <p class="future-wish-desc">Nora：不管未来怎样，我们一家人要永远在一起！Evan：对！永远永远在一起！</p>
+      </div>
+
+      <div class="future-wish reveal">
+        <span class="future-wish-icon">🏠</span>
+        <h3 class="future-wish-title">一起建大房子 🏡</h3>
+        <p class="future-wish-desc">Evan：等我长大了，我要给爸爸买一栋很大很大的房子，有大大的花园，我们可以一起种花种菜！</p>
+      </div>
+    </div>
+
+    <!-- Fairy Tale: Evan & Nora's Story -->
+    <div class="fairy-tale reveal">
+      <h3 class="fairy-tale-title">📖 Evan & Nora 的童话故事 📖</h3>
+      <h4 style="text-align:center; font-family:'Ma Shan Zheng', cursive; color:var(--rose-deep); margin-bottom:20px; font-size:22px;">🌟 星星王国的大冒险 🌟</h4>
+      <div class="fairy-tale-text">
+        <p>很久很久以前，在一片神奇的星空下，住着一个叫 Evan 的小王子和一个叫 Nora 的小公主。他们的爸爸，是整个星星王国最勇敢的守护者。</p>
+
+        <p>小王子 Evan 问爸爸：「爸爸爸爸，你为什么每天都那么忙碌呀？」</p>
+
+        <p>爸爸温柔地回答：「因为我要守护我的两个小宝贝呀，你们是爸爸最珍贵的宝藏。」</p>
+
+        <p>小公主 Nora 眨眨眼睛说：「那我们也要帮爸爸守护这个家！」</p>
+
+        <p>有一天，星星王国遇到了大风暴，乌云遮住了所有的星星。小王子和小公主都好害怕，他们紧紧抱在一起。</p>
+
+        <p>这时，爸爸出现了！他像一座大山一样高大，用他宽阔的肩膀为孩子们挡住了风雨。</p>
+
+        <p>Evan 说：「爸爸来了，我们不怕了！」</p>
+
+        <p>Nora 说：「爸爸就是我们的超级英雄！」</p>
+
+        <p>风暴过后，天空出现了最美丽的彩虹。爸爸牵着 Evan 和 Nora 的手，一起看彩虹。</p>
+
+        <p>爸爸说：「无论未来有什么困难，只要我们在一起，就是最幸福的一家人。」</p>
+
+        <p>从此以后，Evan 和 Nora 明白了：爸爸是世界上最伟大的人，他们要好好爱爸爸，永远永远不分开。</p>
+      </div>
+      <div class="fairy-tale-ending">💝 永远爱爸爸 💝</div>
+    </div>
+  </div>
+</section>
+
+<!-- Blessings Section -->
+<section class="section blessings-section" id="blessings">
+  <h2 class="section-title reveal">🎁 对爸爸的祝福 🎁</h2>
+  <p class="section-subtitle reveal">在这个特别的日子里，我们把所有的祝福都送给最爱的爸爸……</p>
+
+  <div class="blessings-container">
+    <div class="blessing-card blessing-hero reveal">
+      <div class="blessing-avatars">
+        <span class="blessing-avatar evan">👦</span>
+        <span class="blessing-heart">💖</span>
+        <span class="blessing-avatar nora">👧</span>
+      </div>
+      <h3 class="blessing-main-title">亲爱的爸爸，父亲节快乐！</h3>
+      <p class="blessing-main-text">
+        谢谢你每天早起为我们准备早餐<br>
+        谢谢你每天努力工作给我们最好的生活<br>
+        谢谢你每晚哄我们睡觉讲好听的故事<br>
+        谢谢你用一生的爱守护我们长大<br>
+        你是世界上最好的爸爸，我们永远爱你！💕
+      </p>
+    </div>
+
+    <div class="blessings-grid">
+      <div class="blessing-item reveal">
+        <div class="blessing-icon">🌟</div>
+        <h4 class="blessing-title">愿爸爸永远健康</h4>
+        <p class="blessing-text">希望爸爸身体棒棒的，每天都充满活力，陪我们一起长大！</p>
+        <div class="blessing-from">— Evan & Nora</div>
+      </div>
+
+      <div class="blessing-item reveal">
+        <div class="blessing-icon">😊</div>
+        <h4 class="blessing-title">愿爸爸天天开心</h4>
+        <p class="blessing-text">希望爸爸每天都笑嘻嘻的，就像你陪我们玩耍时一样开心！</p>
+        <div class="blessing-from">— Evan & Nora</div>
+      </div>
+
+      <div class="blessing-item reveal">
+        <div class="blessing-icon">💪</div>
+        <h4 class="blessing-title">愿爸爸工作顺利</h4>
+        <p class="blessing-text">希望爸爸工作顺顺利利，不要太辛苦，我们都会乖乖的！</p>
+        <div class="blessing-from">— Evan & Nora</div>
+      </div>
+
+      <div class="blessing-item reveal">
+        <div class="blessing-icon">🏆</div>
+        <h4 class="blessing-title">愿爸爸梦想成真</h4>
+        <p class="blessing-text">希望爸爸想要的事情都能实现，因为我们值得拥有最好的爸爸！</p>
+        <div class="blessing-from">— Evan & Nora</div>
+      </div>
+
+      <div class="blessing-item reveal">
+        <div class="blessing-icon">👨‍👧‍👦</div>
+        <h4 class="blessing-title">愿我们永远在一起</h4>
+        <p class="blessing-text">不管未来怎样，我们都希望一家人永远不分开，永远幸福地生活！</p>
+        <div class="blessing-from">— Evan & Nora</div>
+      </div>
+
+      <div class="blessing-item reveal">
+        <div class="blessing-icon">🌈</div>
+        <h4 class="blessing-title">愿幸福永远环绕</h4>
+        <p class="blessing-text">希望爸爸身边永远有幸福环绕，就像你给我们的爱一样温暖！</p>
+        <div class="blessing-from">— Evan & Nora</div>
+      </div>
+    </div>
+
+    <div class="blessing-wishes reveal">
+      <h3 class="blessing-wishes-title">✨ Evan & Nora 的许愿 ✨</h3>
+      <div class="wishes-list">
+        <div class="wish-item">⭐ 愿爸爸头发永远乌黑亮丽</div>
+        <div class="wish-item">⭐ 愿爸爸力气越来越大</div>
+        <div class="wish-item">⭐ 愿爸爸考试都考100分（开玩笑的啦～）</div>
+        <div class="wish-item">⭐ 愿爸爸开车平平安安</div>
+        <div class="wish-item">⭐ 愿爸爸睡觉都做好梦</div>
+        <div class="wish-item">⭐ 愿爸爸永远是世界上最帅的爸爸</div>
+      </div>
+    </div>
+
+    <div class="blessing-final reveal">
+      <div class="final-hearts">💖 🌹 💖 🌹 💖</div>
+      <p class="final-text">
+        爸爸，你是我们心中的超级英雄<br>
+        今天是属于你的节日<br>
+        我们要把所有的爱都献给你<br>
+        谢谢你的一切，我们永远爱你！<br>
+        <strong>— 最爱你的 Evan 和 Nora</strong>
+      </p>
+      <div class="final-date">📅 父亲节 · 2026年6月</div>
+    </div>
+  </div>
+</section>
+
+<!-- Wife's Message Section -->
+<section class="section wife-section" id="wife">
+  <h2 class="section-title reveal">💕 妻子的话 💕</h2>
+  <p class="section-subtitle reveal">亲爱的，谢谢你让我成为世界上最幸福的女人……</p>
+
+  <div class="wife-container">
+    <div class="wife-letter reveal">
+      <div class="letter-header">
+        <span class="letter-icon">💌</span>
+        <h3 class="letter-title">给老公的一封信</h3>
+        <span class="letter-date">写于父亲节 · 2026年6月</span>
+      </div>
+
+      <div class="letter-body">
+        <p class="letter-salutation">亲爱的老公：</p>
+
+        <p>今天是父亲节，我想借这个机会，好好对你说几句心里话。</p>
+
+        <p>记得我们刚认识的时候，你还是个大男孩，眼神里有着少年特有的清澈与倔强。那时候的我怎么也想不到，未来的你会成为两个孩子的父亲，会成为我生命中最坚实的依靠。</p>
+
+        <p>这些年，你变了很多。你学会了凌晨三点孩子哭闹时第一个爬起来；你学会了把好吃的都留给我们然后说"我不饿"；你学会了在我累的时候默默接过我手里的锅铲。你变得不那么帅了，眼角有了细纹，鬓角开始有了白发，但你在我眼里，却越来越迷人了。</p>
+
+        <p>你知道吗？我最感动的不是那些轰轰烈烈的大事，而是你每天清晨轻轻吻醒熟睡的孩子；是你加班回来已经累得不行却还要陪他们玩骑大马；是你记得我随口说想吃的那个蛋糕，下班特意绕路去买。这些细小的、琐碎的、平淡的日常，都是我心里最珍贵的宝贝。</p>
+
+        <p>老公，谢谢你。谢谢你愿意为了这个家拼命努力；谢谢你包容我的小脾气和任性；谢谢你在我生病的时候整夜守在床边；谢谢你每次旅行都一手包办所有行程，让我只要牵着孩子跟着走就好。</p>
+
+        <p>有人说，婚姻是爱情的坟墓。可我觉得，遇到你，是我这一生最幸运的事。你让我相信，这个世界上真的有人会用心爱你、宠你、护你一辈子。</p>
+
+        <p>我不羡慕别人的老公有多富有、多成功，因为我有的，是最珍贵的。你把时间给我，把陪伴给我，把你所有的爱给我。这就够了，这就是我想要的一切。</p>
+
+        <p>未来的路还很长，希望我们能一直这样，手牵着手，陪着孩子们慢慢长大。等我们都老了，我想和你一起坐在摇椅上，聊聊年轻时候的故事，然后告诉你：这一生，我从未后悔嫁给你。</p>
+
+        <p class="letter-ending">永远爱你的老婆 💖</p>
+      </div>
+    </div>
+
+    <div class="wife-blessings reveal">
+      <h3 class="wife-blessings-title">💝 对你的祝福 💝</h3>
+
+      <div class="wife-blessings-grid">
+        <div class="wife-blessing-item">
+          <span class="wife-blessing-icon">🌹</span>
+          <p>愿你身体永远健康，陪我走更远的路</p>
+        </div>
+        <div class="wife-blessing-item">
+          <span class="wife-blessing-icon">😊</span>
+          <p>愿你每天都能笑口常开，没有烦恼和忧愁</p>
+        </div>
+        <div class="wife-blessing-item">
+          <span class="wife-blessing-icon">💪</span>
+          <p>愿你工作顺利，但不要太辛苦，记得我在家等你</p>
+        </div>
+        <div class="wife-blessing-item">
+          <span class="wife-blessing-icon">👨‍👩‍👧‍👦</span>
+          <p>愿我们一家四口永远幸福，陪着孩子们健康长大</p>
+        </div>
+        <div class="wife-blessing-item">
+          <span class="wife-blessing-icon">🌅</span>
+          <p>愿我们白头偕老，一起看遍世间所有美丽的风景</p>
+        </div>
+        <div class="wife-blessing-item">
+          <span class="wife-blessing-icon">💕</span>
+          <p>愿我们的爱情永远像最初相遇时那样美好</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="wife-final-wish reveal">
+      <div class="wish-hearts">💖 💕 💖 💕 💖</div>
+      <p class="wife-final-text">
+        老公，你辛苦了<br>
+        谢谢你成为孩子们的爸爸<br>
+        谢谢你成为我的老公<br>
+        谢谢你成为我生命中最重要的人<br>
+        <strong>父亲节快乐！我爱你！</strong>
+      </p>
+      <div class="wife-signature">— 永远爱你的老婆 💋</div>
+    </div>
+  </div>
+</section>
+
+<!-- Wish Cards Section -->
+<section class="section wish-section" id="wishes">
+  <h2 class="section-title reveal">🎰 抽取心愿 🎰</h2>
+  <p class="section-subtitle reveal">爸爸，点击下面的卡片抽取一份来自家人的心愿……</p>
+
+  <div class="wish-container">
+    <div class="wish-intro reveal">
+      <p>在这个特别的日子里，我们为爸爸准备了3份特别的心意～</p>
+      <p>点击卡片，看看家人想为你做什么？</p>
+    </div>
+
+    <div class="wish-cards">
+      <div class="wish-card" onclick="flipCard(this)">
+        <div class="wish-card-inner">
+          <div class="wish-card-front">
+            <div class="card-decoration">🎁</div>
+            <h3 class="card-title">心愿卡 1</h3>
+            <p class="card-hint">点击抽取</p>
+            <div class="card-shine"></div>
+          </div>
+          <div class="wish-card-back card-1">
+            <div class="card-icon">👦</div>
+            <h4 class="card-wisher">Evan 的心愿</h4>
+            <p class="card-content">给爸爸洗一次脚</p>
+            <p class="card-desc">爸爸每天走很多路，Evan想帮爸爸放松一下！💕</p>
+            <div class="card-hearts">💖 🌟 💖</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wish-card" onclick="flipCard(this)">
+        <div class="wish-card-inner">
+          <div class="wish-card-front">
+            <div class="card-decoration">🎁</div>
+            <h3 class="card-title">心愿卡 2</h3>
+            <p class="card-hint">点击抽取</p>
+            <div class="card-shine"></div>
+          </div>
+          <div class="wish-card-back card-2">
+            <div class="card-icon">👧</div>
+            <h4 class="card-wisher">Nora 的心愿</h4>
+            <p class="card-content">给爸爸唱一首歌</p>
+            <p class="card-desc">Nora学了一首新歌，想唱给爸爸听！🎵</p>
+            <div class="card-hearts">🎵 💕 🎵</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wish-card" onclick="flipCard(this)">
+        <div class="wish-card-inner">
+          <div class="wish-card-front">
+            <div class="card-decoration">🎁</div>
+            <h3 class="card-title">心愿卡 3</h3>
+            <p class="card-hint">点击抽取</p>
+            <div class="card-shine"></div>
+          </div>
+          <div class="wish-card-back card-3">
+            <div class="card-icon">👩</div>
+            <h4 class="card-wisher">妈妈的心愿</h4>
+            <p class="card-content">给爸爸做一餐美味的饭</p>
+            <p class="card-desc">老公辛苦了，老婆给你做顿好吃的！🍳💕</p>
+            <div class="card-hearts">🍳 💖 🍳</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wish-result reveal" id="wishResult">
+      <div class="result-content" id="resultContent">
+        <p class="result-hint">👆 请点击上面的卡片抽取心愿</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <h2 class="footer-title">👨‍👧‍👦 爸爸，我们爱你！👨‍👧‍👦</h2>
+  <p class="footer-text">
+    亲爱的爸爸，谢谢你用所有的爱守护我们长大<br>
+    你是世界上最好的爸爸，我们永远爱你<br>
+    Evan 和 Nora 祝你父亲节快乐！💖
+  </p>
+  <div class="footer-hearts">💖 Evan & Nora 💖</div>
+</footer>
+
+<script>
+// Music toggle
+const musicToggle = document.getElementById('musicToggle');
+const bgMusic = document.getElementById('bgMusic');
+let isPlaying = false;
+
+musicToggle.addEventListener('click', () => {
+  if (isPlaying) {
+    bgMusic.pause();
+    musicToggle.classList.remove('playing');
+    musicToggle.textContent = '🎵';
+  } else {
+    bgMusic.play().catch(() => {
+      musicToggle.textContent = '🔇';
+    });
+    musicToggle.classList.add('playing');
+    musicToggle.textContent = '🎶';
+  }
+  isPlaying = !isPlaying;
+});
+
+// Wish card flip function
+function flipCard(card) {
+  card.classList.toggle('flipped');
+
+  // Update result display when card is flipped
+  const back = card.querySelector('.wish-card-back');
+  const wisher = back.querySelector('.card-wisher').textContent;
+  const content = back.querySelector('.card-content').textContent;
+  const desc = back.querySelector('.card-desc').textContent;
+  const resultContent = document.getElementById('resultContent');
+
+  if (card.classList.contains('flipped')) {
+    resultContent.innerHTML = `
+      <p><strong>🎉 恭喜爸爸抽中了：</strong></p>
+      <p style="font-family:'Ma Shan Zheng', cursive; font-size:24px; color:var(--rose-deep);">${wisher}</p>
+      <p style="font-family:'Ma Shan Zheng', cursive; font-size:28px; color:var(--brown);">"${content}"</p>
+      <p style="color:var(--brown-light);">${desc}</p>
+    `;
+  } else {
+    resultContent.innerHTML = '<p class="result-hint">👆 请点击上面的卡片抽取心愿</p>';
+  }
+}
+
+// Floating hearts
+const heartsContainer = document.getElementById('floatingHearts');
+const heartEmojis = ['💖', '🌹', '✨', '⭐', '💕', '🌸', '💗'];
+
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+  heart.style.left = Math.random() * 100 + '%';
+  heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+  heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+  heartsContainer.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 20000);
+}
+
+setInterval(createHeart, 2000);
+
+// Scroll reveal
+const revealElements = document.querySelectorAll('.reveal');
+
+function checkReveal() {
+  const windowHeight = window.innerHeight;
+  revealElements.forEach(el => {
+    const top = el.getBoundingClientRect().top;
+    if (top < windowHeight - 100) {
+      el.classList.add('visible');
+    }
+  });
+}
+
+window.addEventListener('scroll', checkReveal);
+window.addEventListener('load', checkReveal);
+
+// Smooth scroll for nav
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+
+</body>
+</html>
